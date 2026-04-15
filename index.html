@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gouvernement de San Andreas — Portail d'État</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   GOUVERNEMENT DE SAN ANDREAS — PORTAIL D'ÉTAT
+   Design : Institutionnel · Bleu Marine · Blanc · Noir
+   Mountana-FivePD © 2026
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --navy:     #0f2044;
+  --navy2:    #162d5e;
+  --navy3:    #1e3a73;
+  --blue:     #2563eb;
+  --blue-lt:  #3b82f6;
+  --blue-bg:  rgba(37,99,235,0.07);
+  --white:    #ffffff;
+  --off:      #f4f6fa;
+  --off2:     #e8ecf4;
+  --border:   #d1d9e8;
+  --border2:  #b8c5dd;
+  --black:    #0a0c10;
+  --text:     #1a2540;
+  --muted:    #5a6882;
+  --muted2:   #8a97b0;
+  --green:    #16a34a;
+  --red:      #dc2626;
+  --amber:    #d97706;
+  --sidebar-w:270px;
+  --font-h:   'Source Serif 4', Georgia, serif;
+  --font-b:   'DM Sans', sans-serif;
+  --font-m:   'DM Mono', monospace;
+  --radius:   8px;
+  --shadow:   0 2px 8px rgba(15,32,68,0.10);
+  --shadow2:  0 4px 20px rgba(15,32,68,0.14);
+  --tr:       0.22s ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--text);font-family:var(--font-b);min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--off2)}
+::-webkit-scrollbar-thumb{background:var(--navy3);border-radius:3px}
+
+/* ── EAS BANNER ── */
+.eas-banner{
+  background:var(--amber);color:#fff;
+  padding:0.5rem 1rem;
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.04em;
+  position:sticky;top:0;z-index:9999;
+  min-height:36px;
+}
+.eas-banner.hidden{display:none}
+.eas-label{
+  background:rgba(0,0,0,0.2);border-radius:3px;
+  padding:0.15rem 0.5rem;font-size:0.68rem;letter-spacing:0.12em;
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+.eas-label.urgent{background:var(--red);animation:blinkEAS 1s step-start infinite}
+@keyframes blinkEAS{50%{opacity:0}}
+.eas-text{flex:1}
+.eas-close{background:none;border:none;color:#fff;cursor:pointer;font-size:1.1rem;padding:0.1rem 0.3rem;opacity:0.75;flex-shrink:0}
+.eas-close:hover{opacity:1}
+
+/* ── LAYOUT ── */
+#app{display:flex;min-height:calc(100vh - 36px)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  background:var(--navy);
+  display:flex;flex-direction:column;
+  position:fixed;top:36px;left:0;bottom:0;
+  z-index:200;overflow-y:auto;
+  box-shadow:3px 0 12px rgba(15,32,68,0.18);
+}
+.sidebar-header{
+  padding:1.5rem 1.25rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.sidebar-brand{display:flex;align-items:center;gap:0.75rem}
+.sidebar-seal{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sidebar-seal svg{width:20px;height:20px;fill:rgba(255,255,255,0.9)}
+.sidebar-title{font-family:var(--font-h);font-size:0.9rem;font-weight:600;color:#fff;line-height:1.3}
+.sidebar-title span{display:block;font-family:var(--font-b);font-size:0.62rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-top:1px}
+
+.sidebar-clock{
+  padding:0.6rem 1.25rem;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  font-family:var(--font-m);font-size:0.76rem;color:rgba(255,255,255,0.7);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.clock-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.sidebar-nav{flex:1;padding:0.75rem 0}
+.nav-group{margin-bottom:0.25rem}
+.nav-group-title{
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.38);font-weight:600;
+  padding:0.6rem 1.25rem 0.3rem;
+}
+.nav-item{
+  display:flex;align-items:center;gap:0.7rem;
+  padding:0.6rem 1.25rem;cursor:pointer;
+  font-size:0.85rem;color:rgba(255,255,255,0.72);
+  transition:var(--tr);position:relative;
+  border-left:3px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.nav-item.active{
+  background:rgba(255,255,255,0.09);color:#fff;
+  border-left-color:rgba(255,255,255,0.8);
+}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.8}
+.nav-item.active svg{opacity:1}
+.nav-badge{
+  margin-left:auto;background:rgba(255,255,255,0.15);
+  color:#fff;font-size:0.6rem;font-weight:700;
+  padding:0.1rem 0.4rem;border-radius:8px;
+  font-family:var(--font-m);
+}
+
+.sidebar-footer{
+  padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,0.1);
+  font-size:0.68rem;color:rgba(255,255,255,0.4);line-height:1.6;
+}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:calc(100vh - 36px)}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 1.75rem;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:36px;z-index:100;
+  box-shadow:var(--shadow);
+}
+.topbar-title{font-family:var(--font-h);font-size:1.1rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:0.5rem}
+.topbar-breadcrumb{font-size:0.72rem;color:var(--muted2);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:0.75rem}
+.topbar-clock{font-family:var(--font-m);font-size:0.78rem;color:var(--muted);background:var(--off);border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.65rem}
+
+/* ── CONTENT ── */
+.content{flex:1;padding:1.75rem;max-width:100%}
+.view{display:none}.view.active{display:block;animation:viewIn 0.3s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:1.5rem}
+.page-header h2{font-family:var(--font-h);font-size:1.5rem;color:var(--navy);font-weight:600}
+.page-header p{font-size:0.82rem;color:var(--muted);margin-top:0.25rem}
+.page-divider{height:2px;background:linear-gradient(90deg,var(--navy),var(--border));width:80px;margin:0.5rem 0}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);transition:var(--tr)}
+.card:hover{box-shadow:var(--shadow2)}
+.card-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.card-title{font-family:var(--font-h);font-size:0.95rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:0.5rem}
+.card-title::before{content:'';display:block;width:3px;height:14px;background:var(--navy);border-radius:2px;flex-shrink:0}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+@media(max-width:1000px){.g4,.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:650px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+/* ── STAT WIDGET ── */
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;box-shadow:var(--shadow)}
+.stat-label{font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.3rem}
+.stat-value{font-family:var(--font-h);font-size:1.8rem;color:var(--navy);font-weight:700;line-height:1}
+.stat-sub{font-size:0.72rem;color:var(--muted2);margin-top:0.2rem}
+
+/* ── FORM ── */
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.9rem}
+.fg label{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg select,.fg textarea{
+  background:var(--white);border:1px solid var(--border);border-radius:6px;
+  color:var(--text);font-family:var(--font-b);font-size:0.88rem;
+  padding:0.6rem 0.85rem;outline:none;transition:var(--tr);
+  -webkit-appearance:none;width:100%;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted2)}
+.fg select option{background:var(--white)}
+.fg textarea{resize:vertical;min-height:80px}
+.fg .hint{font-size:0.66rem;color:var(--muted2)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.9rem}
+.sw{position:relative}.sw::after{content:'▾';position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:0.8rem}
+
+/* ── BUTTONS ── */
+.btn{border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;border-radius:6px;transition:var(--tr);display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;letter-spacing:0.02em;padding:0.6rem 1.1rem}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--navy2)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-lt)}
+.btn-danger{background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);color:var(--red)}.btn-danger:hover{background:rgba(220,38,38,0.18)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.btn-warning{background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.25);color:var(--amber)}.btn-warning:hover{background:rgba(217,119,6,0.2)}
+.btn-success{background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.25);color:var(--green)}.btn-success:hover{background:rgba(22,163,74,0.18)}
+.btn-sm{padding:0.35rem 0.75rem;font-size:0.76rem}
+.btn-xs{padding:0.2rem 0.55rem;font-size:0.7rem}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.18rem 0.55rem;border-radius:4px}
+.badge-navy{background:rgba(15,32,68,0.1);color:var(--navy);border:1px solid rgba(15,32,68,0.18)}
+.badge-green{background:rgba(22,163,74,0.1);color:var(--green);border:1px solid rgba(22,163,74,0.2)}
+.badge-red{background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.2)}
+.badge-amber{background:rgba(217,119,6,0.1);color:var(--amber);border:1px solid rgba(217,119,6,0.2)}
+.badge-blue{background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.2)}
+.badge-muted{background:rgba(90,104,130,0.1);color:var(--muted);border:1px solid var(--border)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{background:var(--navy);color:rgba(255,255,255,0.9);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;padding:0.7rem 1rem;text-align:left;white-space:nowrap}
+.tbl th:first-child{border-radius:var(--radius) 0 0 0}.tbl th:last-child{border-radius:0 var(--radius) 0 0}
+.tbl td{padding:0.75rem 1rem;border-bottom:1px solid var(--off2);font-size:0.83rem;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--blue-bg)}
+.tbl td.mono{font-family:var(--font-m);font-size:0.76rem;color:var(--navy);font-weight:600}
+
+/* ── ALERT ── */
+.alert{border-radius:6px;padding:0.75rem 1rem;font-size:0.8rem;margin-bottom:1rem;display:none;align-items:flex-start;gap:0.5rem;border-left:3px solid}
+.alert.show{display:flex}
+.alert-success{background:rgba(22,163,74,0.07);border-color:var(--green);color:var(--green)}
+.alert-error{background:rgba(220,38,38,0.07);border-color:var(--red);color:var(--red)}
+.alert-info{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;gap:0.5rem}
+.toast{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:8px;padding:0.85rem 1.1rem;min-width:260px;max-width:360px;box-shadow:var(--shadow2);display:flex;gap:0.6rem;align-items:flex-start;animation:toastIn 0.35s ease both}
+.toast.removing{animation:toastOut 0.25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(110%)}}
+.toast-title{font-size:0.82rem;font-weight:600;color:var(--navy)}
+.toast-sub{font-size:0.72rem;color:var(--muted);margin-top:1px}
+.toast.success{border-left-color:var(--green)}.toast.warning{border-left-color:var(--amber)}.toast.error{border-left-color:var(--red)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,12,16,0.5);z-index:5000;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex;animation:fadeModal 0.2s ease}
+@keyframes fadeModal{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:2rem;width:100%;max-width:680px;box-shadow:0 20px 60px rgba(10,12,16,0.3);max-height:90vh;overflow-y:auto;animation:slideModal 0.25s ease both}
+@keyframes slideModal{from{transform:translateY(-16px)}to{transform:none}}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.modal-title{font-family:var(--font-h);font-size:1.1rem;font-weight:600;color:var(--navy)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.2rem;padding:0.2rem;line-height:1;transition:var(--tr)}
+.modal-close:hover{color:var(--red)}
+
+/* ── SEARCH ── */
+.search-bar{display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.search-input{flex:1;min-width:180px;background:var(--white);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font-b);font-size:0.84rem;padding:0.55rem 0.85rem;outline:none;transition:var(--tr)}
+.search-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.08)}
+.search-input::placeholder{color:var(--muted2)}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty-icon{font-size:2.5rem;margin-bottom:0.75rem;opacity:0.4}
+.empty-title{font-family:var(--font-h);font-size:1rem;color:var(--muted);margin-bottom:0.25rem}
+.empty-sub{font-size:0.78rem;color:var(--muted2)}
+
+/* ── CALENDAR ── */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-nav{display:flex;gap:0.4rem}
+.cal-nav button{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:0.3rem 0.6rem;cursor:pointer;font-size:0.78rem;color:var(--navy);transition:var(--tr)}
+.cal-nav button:hover{background:var(--off2)}
+.cal-month{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--navy)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--border);border-radius:6px;overflow:hidden}
+.cal-day-header{background:var(--navy);color:rgba(255,255,255,0.85);font-size:0.64rem;letter-spacing:0.08em;text-align:center;padding:0.4rem 0;text-transform:uppercase;font-weight:600}
+.cal-cell{background:var(--white);min-height:82px;padding:0.4rem;position:relative;cursor:pointer;transition:var(--tr)}
+.cal-cell:hover{background:var(--blue-bg)}
+.cal-cell.today{background:rgba(37,99,235,0.04)}
+.cal-cell.today .cal-num{background:var(--navy);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.cal-cell.other-month .cal-num{color:var(--muted2)}
+.cal-num{font-size:0.78rem;font-weight:600;color:var(--text);display:inline-block;margin-bottom:0.2rem}
+.cal-event-pill{background:var(--navy);color:#fff;font-size:0.6rem;border-radius:3px;padding:0.1rem 0.35rem;margin:1px 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.cal-event-pill.grade-gov{background:var(--navy)}
+.cal-event-pill.grade-ltgov{background:#1e40af}
+.cal-event-pill.grade-ag{background:#1d4ed8}
+.cal-event-pill.grade-sec{background:#2563eb}
+.cal-event-pill.grade-dir{background:#3b82f6;color:var(--navy)}
+.cal-event-pill.grade-autre{background:#64748b}
+
+.event-list{display:flex;flex-direction:column;gap:0.5rem}
+.event-item{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:6px;padding:0.75rem 1rem;display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;transition:var(--tr)}
+.event-item:hover{box-shadow:var(--shadow)}
+.event-title{font-size:0.86rem;font-weight:600;color:var(--navy)}
+.event-meta{font-size:0.72rem;color:var(--muted);margin-top:0.15rem}
+
+/* ── ORG CHART ── */
+.org-wrap{overflow-x:auto;padding-bottom:1rem}
+.org-level{display:flex;justify-content:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.org-node{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:10px;padding:1rem 1.25rem;min-width:160px;max-width:200px;
+  text-align:center;cursor:pointer;transition:var(--tr);box-shadow:var(--shadow);
+  position:relative;
+}
+.org-node:hover{border-color:var(--navy);box-shadow:var(--shadow2)}
+.org-node.filled{border-color:var(--navy)}
+.org-node.empty{border-style:dashed}
+.org-node-title{font-family:var(--font-h);font-size:0.82rem;font-weight:600;color:var(--navy)}
+.org-node-name{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;font-style:italic}
+.org-node.filled .org-node-name{color:var(--text);font-style:normal;font-weight:500}
+.org-node-edit{position:absolute;top:0.4rem;right:0.4rem;font-size:0.7rem;opacity:0;background:var(--off2);border:none;border-radius:4px;padding:0.15rem 0.4rem;cursor:pointer;color:var(--muted);transition:var(--tr)}
+.org-node:hover .org-node-edit{opacity:1}
+.org-connector{display:flex;justify-content:center;margin:-0.25rem 0}
+.org-connector-line{width:2px;height:20px;background:var(--border)}
+.org-connector-h{display:flex;align-items:flex-start;gap:0;position:relative;margin-bottom:0}
+
+/* ── CITIZEN CARD ── */
+.citizen-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;box-shadow:var(--shadow);cursor:pointer;transition:var(--tr)}
+.citizen-card:hover{border-color:var(--navy);box-shadow:var(--shadow2)}
+.citizen-name{font-family:var(--font-h);font-size:1rem;font-weight:600;color:var(--navy)}
+.citizen-id{font-family:var(--font-m);font-size:0.7rem;color:var(--muted2);margin-top:1px}
+.citizen-tags{display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.5rem}
+
+/* ── TAX CALCULATOR ── */
+.tax-result{background:var(--blue-bg);border:1px solid rgba(37,99,235,0.2);border-radius:8px;padding:1.25rem;margin-top:1rem}
+.tax-result-row{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid rgba(37,99,235,0.1)}
+.tax-result-row:last-child{border-bottom:none;font-weight:700;font-size:1rem;color:var(--navy)}
+.tax-result-label{font-size:0.8rem;color:var(--muted)}
+.tax-result-value{font-family:var(--font-h);font-size:0.9rem;color:var(--navy);font-weight:600}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);color:rgba(255,255,255,0.55);font-size:0.68rem;padding:0.85rem 1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;line-height:1.6}
+.footer strong{color:rgba(255,255,255,0.75)}
+
+/* ── CCW ID ── */
+.ccw-id{font-family:var(--font-m);font-size:0.86rem;font-weight:700;color:var(--navy);background:var(--blue-bg);border:1px solid rgba(37,99,235,0.2);border-radius:5px;padding:0.2rem 0.6rem;display:inline-block}
+
+/* ── SEPARATOR ── */
+.sep{height:1px;background:var(--border);margin:1.25rem 0}
+
+/* ── MISC ── */
+.mt-1{margin-top:0.5rem}.mt-2{margin-top:1rem}.mb-1{margin-bottom:0.5rem}.mb-2{margin-bottom:1rem}
+.flex{display:flex}.gap-1{gap:0.5rem}.gap-2{gap:1rem}.items-center{align-items:center}.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}
+.text-right{text-align:right}.text-center{text-align:center}
+.w-full{width:100%}.italic{font-style:italic}
+.text-muted{color:var(--muted)}.text-navy{color:var(--navy)}.text-green{color:var(--green)}.text-red{color:var(--red)}
+
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- ══ EAS BANNER ══ -->
+<div class="eas-banner hidden" id="eas-banner">
+  <span class="eas-label" id="eas-level-label">ALERTE EAS</span>
+  <span class="eas-text" id="eas-text">—</span>
+  <button class="eas-close" onclick="dismissEAS()">✕</button>
+</div>
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Fenêtre</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="sidebar-seal">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="sidebar-title">Gouvernement<span>État de San Andreas</span></div>
+    </div>
+  </div>
+  <div class="sidebar-clock">
+    <div class="clock-dot"></div>
+    <span id="sidebar-clock">—</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">Tableau de bord</div>
+      <div class="nav-item active" onclick="nav('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Vue d'ensemble
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Registres</div>
+      <div class="nav-item" onclick="nav('ccw')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/><path d="M2 8h20"/></svg>
+        Permis CCW
+        <span class="nav-badge" id="badge-ccw">0</span>
+      </div>
+      <div class="nav-item" onclick="nav('citizens')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Fiches Citoyens
+        <span class="nav-badge" id="badge-cit">0</span>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Gouvernance</div>
+      <div class="nav-item" onclick="nav('agenda')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda d'État
+        <span class="nav-badge" id="badge-evt">0</span>
+      </div>
+      <div class="nav-item" onclick="nav('hierarchy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="5" cy="14" r="3"/><circle cx="19" cy="14" r="3"/><line x1="12" y1="11" x2="5" y2="11"/><line x1="12" y1="11" x2="19" y2="11"/><line x1="5" y1="11" x2="5" y2="11"/></svg>
+        Organigramme
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Économie & Sécurité</div>
+      <div class="nav-item" onclick="nav('economy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        Économie & Taxes
+      </div>
+      <div class="nav-item" onclick="nav('eas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Système EAS
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div>Portail d'État — Mountana FivePD</div>
+    <div style="margin-top:0.3rem;color:rgba(255,255,255,0.28)">San Andreas · Gouvernement Officiel</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <div class="topbar-title" id="topbar-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Vue d'ensemble
+    </div>
+    <div class="topbar-breadcrumb">Gouvernement de San Andreas — Portail d'État</div>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-clock" id="topbar-clock">—</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════
+     VUE : DASHBOARD
+════════════════════════════════════ -->
+<div class="view active" id="view-dashboard">
+  <div class="page-header">
+    <h2>Tableau de Bord</h2>
+    <div class="page-divider"></div>
+    <p>Synthèse de l'activité gouvernementale de San Andreas</p>
+  </div>
+  <div class="g4 mb-2" style="margin-bottom:1.25rem">
+    <div class="stat">
+      <div class="stat-label">Permis CCW actifs</div>
+      <div class="stat-value" id="dash-ccw">0</div>
+      <div class="stat-sub">Émis par le gouvernement</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Fiches Citoyens</div>
+      <div class="stat-value" id="dash-cit">0</div>
+      <div class="stat-sub">Enregistrées dans le registre</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Événements à venir</div>
+      <div class="stat-value" id="dash-evt">0</div>
+      <div class="stat-sub">Agenda d'État</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Postes pourvus</div>
+      <div class="stat-value" id="dash-posts">0</div>
+      <div class="stat-sub">Sur l'organigramme</div>
+    </div>
+  </div>
+  <div class="g2" style="gap:1.25rem">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Derniers Permis CCW</div><button class="btn btn-outline btn-sm" onclick="nav('ccw')">Voir tout</button></div>
+      <div id="dash-ccw-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Prochains Événements</div><button class="btn btn-outline btn-sm" onclick="nav('agenda')">Agenda</button></div>
+      <div id="dash-evt-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : CCW
+════════════════════════════════════ -->
+<div class="view" id="view-ccw">
+  <div class="page-header">
+    <h2>Gestion des Permis CCW</h2>
+    <div class="page-divider"></div>
+    <p>Permis de port d'arme dissimulée — Carry Concealed Weapon</p>
+  </div>
+  <div class="g2" style="gap:1.25rem;align-items:start">
+    <!-- Formulaire -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">Émettre un Permis CCW</div></div>
+      <div id="ccw-form-alert" class="alert"></div>
+      <div class="fg2">
+        <div class="fg"><label>Prénom</label><input type="text" id="ccw-prenom" placeholder="Prénom"/></div>
+        <div class="fg"><label>Nom</label><input type="text" id="ccw-nom" placeholder="Nom de famille"/></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label>Année de naissance</label><input type="number" id="ccw-annee" placeholder="Ex : 1990" min="1900" max="2010"/></div>
+        <div class="fg"><label>Âge</label><input type="number" id="ccw-age" placeholder="Ex : 34" min="18" max="100"/></div>
+      </div>
+      <div class="fg"><label>Date d'émission</label><input type="date" id="ccw-date"/></div>
+      <div class="fg"><label>Motif / Notes</label><textarea id="ccw-notes" placeholder="Raison de l'émission, conditions particulières..."></textarea></div>
+      <div style="display:flex;gap:0.6rem">
+        <button class="btn btn-primary w-full" onclick="issueCCW()" style="justify-content:center">⊕ Émettre le permis</button>
+      </div>
+    </div>
+
+    <!-- Tableau -->
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="card" style="padding:0">
+        <div class="card-header" style="padding:1rem 1.25rem;margin:0;border-radius:var(--radius) var(--radius) 0 0">
+          <div class="card-title">Registre des Permis</div>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+            <input type="text" class="search-input" style="max-width:180px" id="ccw-search" placeholder="🔍 Rechercher..." oninput="renderCCW()"/>
+            <button class="btn btn-danger btn-sm" onclick="clearAllCCW()">Vider</button>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="border:none;border-radius:0">
+          <table class="tbl">
+            <thead><tr><th>Identifiant CCW</th><th>Titulaire</th><th>Naissance</th><th>Émission</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="ccw-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : CITOYENS
+════════════════════════════════════ -->
+<div class="view" id="view-citizens">
+  <div class="page-header">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h2>Portail des Citoyens</h2>
+        <div class="page-divider"></div>
+        <p>Créez, consultez et modifiez les fiches citoyens de San Andreas</p>
+      </div>
+      <button class="btn btn-primary" onclick="openCitizenModal()">⊕ Nouveau Citoyen</button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" class="search-input" id="cit-search" placeholder="🔍 Rechercher par nom, ID, immatriculation..." oninput="renderCitizens()"/>
+    <div class="sw"><select id="cit-filter" onchange="renderCitizens()" style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:0.55rem 1.8rem 0.55rem 0.85rem;font-size:0.84rem;color:var(--text);outline:none"><option value="">Tous</option><option value="casier">Avec casier</option><option value="no-casier">Sans casier</option></select></div>
+  </div>
+  <div class="g3" id="citizen-grid" style="gap:1rem"></div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : AGENDA
+════════════════════════════════════ -->
+<div class="view" id="view-agenda">
+  <div class="page-header">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h2>Agenda d'État Collaboratif</h2>
+        <div class="page-divider"></div>
+        <p>Rendez-vous officiels, audiences et conseils des ministres</p>
+      </div>
+      <button class="btn btn-primary" onclick="openEventModal()">⊕ Ajouter un événement</button>
+    </div>
+  </div>
+  <div class="g2" style="gap:1.25rem;align-items:start">
+    <!-- Calendrier -->
+    <div class="card">
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button onclick="calMove(-1)">◀</button>
+          <button onclick="calToday()">Aujourd'hui</button>
+          <button onclick="calMove(1)">▶</button>
+        </div>
+        <div class="cal-month" id="cal-month-label">—</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <!-- Liste événements -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Événements</div>
+          <div class="sw"><select id="evt-grade-filter" onchange="renderEventList()" style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:0.35rem 1.6rem 0.35rem 0.7rem;font-size:0.76rem;color:var(--text);outline:none">
+            <option value="">Tous grades</option>
+            <option value="grade-gov">Gouverneur</option>
+            <option value="grade-ltgov">Lt. Gouverneur</option>
+            <option value="grade-ag">Proc. Général</option>
+            <option value="grade-sec">Secrétaire d'État</option>
+            <option value="grade-dir">Directeurs</option>
+            <option value="grade-autre">Autre</option>
+          </select></div>
+        </div>
+        <div id="event-list" class="event-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : ORGANIGRAMME
+════════════════════════════════════ -->
+<div class="view" id="view-hierarchy">
+  <div class="page-header">
+    <h2>Organigramme du Gouvernement</h2>
+    <div class="page-divider"></div>
+    <p>Cliquez sur un poste pour attribuer ou modifier le nom du titulaire</p>
+  </div>
+  <div class="card mb-2" style="margin-bottom:1.25rem">
+    <div class="card-header"><div class="card-title">Gouvernement de San Andreas</div><button class="btn btn-warning btn-sm" onclick="resetOrg()">↺ Réinitialiser</button></div>
+    <!-- Niveau 1 -->
+    <div class="org-level" id="org-lvl-1" style="margin-top:1rem"></div>
+    <div class="org-connector"><div class="org-connector-line"></div></div>
+    <!-- Niveau 2 -->
+    <div class="org-level" id="org-lvl-2"></div>
+    <div class="org-connector"><div class="org-connector-line"></div></div>
+    <!-- Niveau 3 -->
+    <div class="org-level" id="org-lvl-3"></div>
+    <div class="org-connector"><div class="org-connector-line"></div></div>
+    <!-- Niveau 4 -->
+    <div class="org-level" id="org-lvl-4"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : ÉCONOMIE
+════════════════════════════════════ -->
+<div class="view" id="view-economy">
+  <div class="page-header">
+    <h2>Module Économique</h2>
+    <div class="page-divider"></div>
+    <p>Définissez les taux de taxation et effectuez des calculs fiscaux</p>
+  </div>
+  <div class="g2" style="gap:1.25rem;align-items:start">
+    <!-- Taux -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">Paramètres Fiscaux</div><button class="btn btn-primary btn-sm" onclick="saveTaxRates()">💾 Enregistrer</button></div>
+      <div id="tax-save-alert" class="alert"></div>
+      <div id="tax-rates-form"></div>
+    </div>
+    <!-- Simulateur -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">Simulateur de Taxes</div></div>
+      <div class="fg"><label>Montant brut ($)</label><input type="number" id="tax-amount" placeholder="Ex : 50 000" oninput="calcTax()"/></div>
+      <div class="fg"><label>Type de revenu / transaction</label>
+        <div class="sw"><select id="tax-category" onchange="calcTax()">
+          <option value="revenu">Revenu personnel</option>
+          <option value="societe">Revenu d'entreprise</option>
+          <option value="vente">Vente immobilière</option>
+          <option value="import">Taxe d'importation</option>
+          <option value="casino">Gains de jeux</option>
+        </select></div>
+      </div>
+      <div id="tax-calc-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     VUE : EAS
+════════════════════════════════════ -->
+<div class="view" id="view-eas">
+  <div class="page-header">
+    <h2>Système d'Alerte d'Urgence (EAS)</h2>
+    <div class="page-divider"></div>
+    <p>Diffusez des alertes officielles visibles sur l'ensemble du portail</p>
+  </div>
+  <div class="g2" style="gap:1.25rem;align-items:start">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Émettre une Alerte</div></div>
+      <div class="fg"><label>Niveau d'urgence</label>
+        <div class="sw"><select id="eas-level">
+          <option value="info">ℹ Informatif (bleu)</option>
+          <option value="warning">⚠ Avertissement (orange)</option>
+          <option value="urgent">🚨 URGENT (rouge clignotant)</option>
+        </select></div>
+      </div>
+      <div class="fg"><label>Message d'alerte</label><textarea id="eas-message" placeholder="Saisissez le message d'alerte EAS qui s'affichera en haut de l'écran..." rows="3"></textarea></div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="publishEAS()" style="flex:1;justify-content:center">📡 Publier l'alerte</button>
+        <button class="btn btn-outline" onclick="dismissEAS()" style="flex:1;justify-content:center">✕ Masquer</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Historique EAS</div><button class="btn btn-danger btn-sm" onclick="clearEASHistory()">Vider</button></div>
+      <div id="eas-history"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .content -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>© Mountana Roleplay 2026 - Tous droits réservés · <strong>Gouvernement de San Andreas</strong></div>
+  <div>Conçu avec l'aide d'une Intelligence Artificielle pour <strong>Keylian & Amaury</strong> — Owners de Mountana-FivePD</div>
+</footer>
+
+</div><!-- .main -->
+</div><!-- #app -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  GOUVERNEMENT DE SAN ANDREAS — PORTAIL D'ÉTAT
+//  Mountana-FivePD · Persistance via localStorage
+// ═══════════════════════════════════════════════════════════
+
+// ─── STORAGE ─────────────────────────────────────────────
+const ls = k => { try { const v = localStorage.getItem('gov_' + k); return v ? JSON.parse(v) : null; } catch { return null; } };
+const ss = (k, v) => localStorage.setItem('gov_' + k, JSON.stringify(v));
+
+// Initialisation des clés manquantes
+function initStore() {
+  if (!ls('ccw')) ss('ccw', []);
+  if (!ls('citizens')) ss('citizens', []);
+  if (!ls('events')) ss('events', []);
+  if (!ls('org')) ss('org', DEFAULT_ORG());
+  if (!ls('taxRates')) ss('taxRates', DEFAULT_TAX_RATES());
+  if (!ls('eas')) ss('eas', { active: false, message: '', level: 'warning' });
+  if (!ls('easHistory')) ss('easHistory', []);
+  if (!ls('ccwCounter')) ss('ccwCounter', 1);
+  if (!ls('citCounter')) ss('citCounter', 1);
+}
+
+// ─── DEFAULT DATA ─────────────────────────────────────────
+function DEFAULT_ORG() {
+  return {
+    lvl1: [{ id: 'gov', title: 'Gouverneur', name: '' }],
+    lvl2: [
+      { id: 'ltgov', title: 'Lieutenant-Gouverneur', name: '' },
+      { id: 'ag', title: 'Procureur Général', name: '' },
+    ],
+    lvl3: [
+      { id: 'sec', title: "Secrétaire d'État", name: '' },
+      { id: 'fin', title: 'Secrétaire aux Finances', name: '' },
+      { id: 'just', title: 'Secrétaire à la Justice', name: '' },
+    ],
+    lvl4: [
+      { id: 'dir1', title: "Directeur de l'Intérieur", name: '' },
+      { id: 'dir2', title: "Directeur des Transports", name: '' },
+      { id: 'dir3', title: "Directeur de la Santé", name: '' },
+      { id: 'dir4', title: "Directeur de l'Éducation", name: '' },
+    ]
+  };
+}
+function DEFAULT_TAX_RATES() {
+  return { revenu: 15, societe: 20, vente: 8, import: 12, casino: 25 };
+}
+
+// ─── UTILS ────────────────────────────────────────────────
+function randCCW() {
+  return 'CCW-' + String(Math.floor(100000 + Math.random() * 900000));
+}
+function nowISO() { return new Date().toISOString(); }
+function fmtDate(iso) {
+  if (!iso) return '—';
+  try { return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  catch { return iso; }
+}
+function fmtDateTime(iso) {
+  if (!iso) return '—';
+  try { return new Date(iso).toLocaleString('fr-FR'); }
+  catch { return iso; }
+}
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ─── CLOCK ────────────────────────────────────────────────
+function startClock() {
+  function tick() {
+    const now = new Date();
+    const str = now.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' })
+      + ' · ' + now.toLocaleTimeString('fr-FR');
+    const el1 = document.getElementById('sidebar-clock');
+    const el2 = document.getElementById('topbar-clock');
+    if (el1) el1.textContent = str;
+    if (el2) el2.textContent = str;
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────
+const PAGE_LABELS = {
+  dashboard: 'Vue d\'ensemble', ccw: 'Permis CCW',
+  citizens: 'Fiches Citoyens', agenda: 'Agenda d\'État',
+  hierarchy: 'Organigramme', economy: 'Économie & Taxes', eas: 'Système EAS'
+};
+function nav(page) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const v = document.getElementById('view-' + page);
+  if (v) v.classList.add('active');
+  const ni = document.querySelector(`.nav-item[onclick="nav('${page}')"]`);
+  if (ni) ni.classList.add('active');
+  document.getElementById('topbar-title').innerHTML = `${topbarIcons[page] || ''} ${PAGE_LABELS[page] || page}`;
+  // Refresh
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'ccw') renderCCW();
+  if (page === 'citizens') renderCitizens();
+  if (page === 'agenda') { renderCalendar(); renderEventList(); }
+  if (page === 'hierarchy') renderOrg();
+  if (page === 'economy') { renderTaxForm(); calcTax(); }
+  if (page === 'eas') renderEASHistory();
+}
+const topbarIcons = {
+  dashboard: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+};
+
+// ─── TOAST ────────────────────────────────────────────────
+function toast(icon, title, sub, type = '') {
+  const tc = document.getElementById('toast-container');
+  const d = document.createElement('div');
+  d.className = 'toast ' + type;
+  d.innerHTML = `<span style="font-size:1rem">${icon}</span><div><div class="toast-title">${title}</div>${sub ? `<div class="toast-sub">${sub}</div>` : ''}</div>`;
+  tc.appendChild(d);
+  setTimeout(() => { d.classList.add('removing'); setTimeout(() => d.remove(), 300); }, 4000);
+}
+
+// ─── ALERT ────────────────────────────────────────────────
+function showAlert(id, type, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'alert alert-' + type + ' show';
+  el.innerHTML = '<span>' + msg + '</span>';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+// ─── MODAL ────────────────────────────────────────────────
+function openModal(title, bodyHTML) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+// ─── BADGES UPDATE ────────────────────────────────────────
+function updateBadges() {
+  const ccws = ls('ccw') || [];
+  const cits = ls('citizens') || [];
+  const evts = ls('events') || [];
+  document.getElementById('badge-ccw').textContent = ccws.length;
+  document.getElementById('badge-cit').textContent = cits.length;
+  document.getElementById('badge-evt').textContent = evts.length;
+}
+
+// ══════════════════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════════════════
+function renderDashboard() {
+  const ccws = ls('ccw') || [];
+  const cits = ls('citizens') || [];
+  const evts = ls('events') || [];
+  const org = ls('org') || DEFAULT_ORG();
+  const allPosts = [...org.lvl1, ...org.lvl2, ...org.lvl3, ...org.lvl4];
+  const filled = allPosts.filter(p => p.name && p.name.trim()).length;
+  document.getElementById('dash-ccw').textContent = ccws.filter(c => c.statut === 'actif').length;
+  document.getElementById('dash-cit').textContent = cits.length;
+  document.getElementById('dash-posts').textContent = filled + '/' + allPosts.length;
+  // Prochains événements (triés par date)
+  const now = new Date();
+  const futureEvts = evts.filter(e => new Date(e.date) >= now).sort((a, b) => new Date(a.date) - new Date(b.date));
+  document.getElementById('dash-evt').textContent = futureEvts.length;
+  // Liste CCW récents
+  const dccw = document.getElementById('dash-ccw-list');
+  const recentCCW = [...ccws].reverse().slice(0, 4);
+  dccw.innerHTML = recentCCW.length ? recentCCW.map(c => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--off2)">
+      <div>
+        <div style="font-size:0.82rem;font-weight:500;color:var(--text)">${esc(c.prenom)} ${esc(c.nom)}</div>
+        <div class="ccw-id" style="font-size:0.72rem;margin-top:2px">${esc(c.id)}</div>
+      </div>
+      <span class="badge badge-${c.statut === 'actif' ? 'green' : 'red'}">${c.statut}</span>
+    </div>`).join('') : '<div class="empty-state" style="padding:1.5rem"><div class="empty-icon">📄</div><div class="empty-sub">Aucun permis émis</div></div>';
+  // Liste événements
+  const devt = document.getElementById('dash-evt-list');
+  const evtList = futureEvts.slice(0, 4);
+  devt.innerHTML = evtList.length ? evtList.map(e => `
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--off2)">
+      <div style="width:34px;height:34px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-family:var(--font-m);font-size:0.78rem;font-weight:700">${new Date(e.date).getDate()}</div>
+      <div>
+        <div style="font-size:0.83rem;font-weight:500;color:var(--text)">${esc(e.title)}</div>
+        <div style="font-size:0.7rem;color:var(--muted)">${fmtDate(e.date)} · ${esc(e.grade || '—')}</div>
+      </div>
+    </div>`).join('') : '<div class="empty-state" style="padding:1.5rem"><div class="empty-icon">📅</div><div class="empty-sub">Aucun événement à venir</div></div>';
+}
+
+// ══════════════════════════════════════════════════════════
+//  CCW — PERMIS
+// ══════════════════════════════════════════════════════════
+function issueCCW() {
+  const prenom = document.getElementById('ccw-prenom').value.trim();
+  const nom = document.getElementById('ccw-nom').value.trim();
+  const annee = document.getElementById('ccw-annee').value.trim();
+  const age = document.getElementById('ccw-age').value.trim();
+  const date = document.getElementById('ccw-date').value;
+  const notes = document.getElementById('ccw-notes').value.trim();
+  if (!prenom || !nom || !annee || !age || !date) {
+    showAlert('ccw-form-alert', 'error', 'Veuillez remplir tous les champs obligatoires.');
+    return;
+  }
+  if (parseInt(age) < 18) {
+    showAlert('ccw-form-alert', 'error', 'Le titulaire doit avoir 18 ans ou plus.');
+    return;
+  }
+  const ccws = ls('ccw') || [];
+  const id = randCCW();
+  ccws.push({ id, prenom, nom, annee, age, date, notes, statut: 'actif', emis: nowISO() });
+  ss('ccw', ccws);
+  ['ccw-prenom','ccw-nom','ccw-annee','ccw-age','ccw-date','ccw-notes'].forEach(i => document.getElementById(i).value = '');
+  showAlert('ccw-form-alert', 'success', `✓ Permis ${id} émis avec succès pour ${prenom} ${nom}.`);
+  toast('✅', 'Permis CCW émis', `${id} · ${prenom} ${nom}`, 'success');
+  renderCCW(); updateBadges(); renderDashboard();
+}
+function renderCCW() {
+  const ccws = ls('ccw') || [];
+  const q = (document.getElementById('ccw-search')?.value || '').toLowerCase();
+  const list = ccws.filter(c => !q || (c.id + c.prenom + c.nom + c.notes).toLowerCase().includes(q));
+  const tbody = document.getElementById('ccw-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = list.length ? [...list].reverse().map(c => `
+    <tr>
+      <td class="mono">${esc(c.id)}</td>
+      <td style="font-weight:500">${esc(c.prenom)} ${esc(c.nom)}</td>
+      <td>${esc(c.annee)} <span style="color:var(--muted);font-size:0.76rem">(${esc(c.age)} ans)</span></td>
+      <td style="color:var(--muted)">${fmtDate(c.date)}</td>
+      <td><span class="badge badge-${c.statut === 'actif' ? 'green' : (c.statut === 'suspendu' ? 'amber' : 'red')}">${c.statut}</span></td>
+      <td>
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
+          ${c.statut === 'actif' ? `<button class="btn btn-warning btn-xs" onclick="toggleCCW('${esc(c.id)}')">Suspendre</button>` : `<button class="btn btn-success btn-xs" onclick="toggleCCW('${esc(c.id)}')">Réactiver</button>`}
+          <button class="btn btn-danger btn-xs" onclick="deleteCCW('${esc(c.id)}')">✕</button>
+          ${c.notes ? `<button class="btn btn-outline btn-xs" onclick="viewCCWNote('${esc(c.id)}')">Note</button>` : ''}
+        </div>
+      </td>
+    </tr>`).join('') : `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📄</div><div class="empty-title">Aucun permis CCW</div><div class="empty-sub">Émettez votre premier permis via le formulaire</div></div></td></tr>`;
+}
+function toggleCCW(id) {
+  const ccws = ls('ccw') || [];
+  const idx = ccws.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  ccws[idx].statut = ccws[idx].statut === 'actif' ? 'suspendu' : 'actif';
+  ss('ccw', ccws); renderCCW(); updateBadges(); renderDashboard();
+  toast('🔄', 'Statut mis à jour', `CCW ${id} → ${ccws[idx].statut}`, '');
+}
+function deleteCCW(id) {
+  if (!confirm(`Supprimer le permis ${id} ? Cette action est irréversible.`)) return;
+  ss('ccw', (ls('ccw') || []).filter(c => c.id !== id));
+  renderCCW(); updateBadges(); renderDashboard();
+  toast('🗑', 'Permis supprimé', id, 'warning');
+}
+function clearAllCCW() {
+  if (!confirm('Supprimer TOUS les permis CCW ?')) return;
+  ss('ccw', []); renderCCW(); updateBadges(); renderDashboard();
+  toast('🗑', 'Registre CCW vidé', 'Tous les permis ont été supprimés', 'warning');
+}
+function viewCCWNote(id) {
+  const c = (ls('ccw') || []).find(x => x.id === id);
+  if (!c) return;
+  openModal('Notes — ' + c.id, `<div style="background:var(--off);border-radius:8px;padding:1rem;font-size:0.86rem;line-height:1.6;color:var(--text)">${esc(c.notes)}</div>`);
+}
+
+// ══════════════════════════════════════════════════════════
+//  CITOYENS
+// ══════════════════════════════════════════════════════════
+function openCitizenModal(id) {
+  const cits = ls('citizens') || [];
+  const editing = id ? cits.find(c => c.id === id) : null;
+  const e = editing || {};
+  openModal(editing ? 'Modifier la fiche citoyen' : 'Nouveau Citoyen', `
+    <div id="cit-modal-alert" class="alert"></div>
+    <div class="fg2">
+      <div class="fg"><label>Prénom</label><input type="text" id="cm-prenom" value="${esc(e.prenom||'')}"/></div>
+      <div class="fg"><label>Nom</label><input type="text" id="cm-nom" value="${esc(e.nom||'')}"/></div>
+    </div>
+    <div class="fg3">
+      <div class="fg"><label>Date de naissance</label><input type="date" id="cm-dob" value="${e.dob||''}"/></div>
+      <div class="fg"><label>Nationalité</label><input type="text" id="cm-nat" placeholder="San Andréas" value="${esc(e.nat||'')}"/></div>
+      <div class="fg"><label>Profession</label><input type="text" id="cm-job" placeholder="—" value="${esc(e.job||'')}"/></div>
+    </div>
+    <div class="fg"><label>Adresse</label><input type="text" id="cm-addr" placeholder="Rue, ville..." value="${esc(e.addr||'')}"/></div>
+    <div class="sep"></div>
+    <div style="font-family:var(--font-h);font-size:0.88rem;color:var(--navy);margin-bottom:0.75rem;font-weight:600">Licences & Propriétés</div>
+    <div class="fg2">
+      <div class="fg"><label>Licences (séparées par virgule)</label><input type="text" id="cm-lic" placeholder="Ex : Permis B, Moto, Pilote" value="${esc(e.licences||'')}"/></div>
+      <div class="fg"><label>Immatriculation(s)</label><input type="text" id="cm-plate" placeholder="Ex : BRAD01, BRAD02" value="${esc(e.plates||'')}"/></div>
+    </div>
+    <div class="fg"><label>Propriétés (biens immobiliers)</label><textarea id="cm-prop" placeholder="Ex : Appartement à Vinewood, Villa à Mirror Park...">${esc(e.props||'')}</textarea></div>
+    <div class="sep"></div>
+    <div style="font-family:var(--font-h);font-size:0.88rem;color:var(--red);margin-bottom:0.75rem;font-weight:600">⚖ Casier Judiciaire</div>
+    <div class="fg"><label>Mentions au casier judiciaire</label><textarea id="cm-casier" placeholder="Saisissez les condamnations, dates, durées de peine..." rows="4">${esc(e.casier||'')}</textarea></div>
+    <div class="fg"><label>Statut légal</label>
+      <div class="sw"><select id="cm-legal">
+        <option value="clean" ${e.legal==='clean'?'selected':''}>Sans antécédent</option>
+        <option value="surveille" ${e.legal==='surveille'?'selected':''}>Sous surveillance</option>
+        <option value="recherche" ${e.legal==='recherche'?'selected':''}>Recherché</option>
+        <option value="fugitif" ${e.legal==='fugitif'?'selected':''}>Fugitif</option>
+      </select></div>
+    </div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.25rem">
+      <button class="btn btn-primary w-full" onclick="saveCitizen('${id||''}')" style="justify-content:center">💾 Enregistrer la fiche</button>
+      <button class="btn btn-outline" onclick="closeModalDirect()" style="justify-content:center;flex-shrink:0">Annuler</button>
+    </div>`);
+}
+function saveCitizen(id) {
+  const prenom = document.getElementById('cm-prenom').value.trim();
+  const nom = document.getElementById('cm-nom').value.trim();
+  if (!prenom || !nom) {
+    showAlert('cit-modal-alert', 'error', 'Prénom et Nom sont obligatoires.');
+    return;
+  }
+  const cits = ls('citizens') || [];
+  const data = {
+    prenom, nom,
+    dob: document.getElementById('cm-dob').value,
+    nat: document.getElementById('cm-nat').value.trim(),
+    job: document.getElementById('cm-job').value.trim(),
+    addr: document.getElementById('cm-addr').value.trim(),
+    licences: document.getElementById('cm-lic').value.trim(),
+    plates: document.getElementById('cm-plate').value.trim(),
+    props: document.getElementById('cm-prop').value.trim(),
+    casier: document.getElementById('cm-casier').value.trim(),
+    legal: document.getElementById('cm-legal').value,
+    updated: nowISO(),
+  };
+  if (id) {
+    const idx = cits.findIndex(c => c.id === id);
+    if (idx !== -1) { cits[idx] = { ...cits[idx], ...data }; }
+  } else {
+    const counter = (ls('citCounter') || 1);
+    data.id = 'CIT-' + String(counter).padStart(5, '0');
+    data.created = nowISO();
+    ss('citCounter', counter + 1);
+    cits.push(data);
+  }
+  ss('citizens', cits);
+  closeModalDirect();
+  renderCitizens(); updateBadges(); renderDashboard();
+  toast('✅', id ? 'Fiche mise à jour' : 'Citoyen enregistré', prenom + ' ' + nom, 'success');
+}
+function viewCitizen(id) {
+  const c = (ls('citizens') || []).find(x => x.id === id);
+  if (!c) return;
+  const legalColor = { clean: 'badge-green', surveille: 'badge-amber', recherche: 'badge-red', fugitif: 'badge-red' };
+  const legalLabel = { clean: 'Sans antécédent', surveille: 'Sous surveillance', recherche: 'Recherché', fugitif: 'Fugitif' };
+  openModal(`Fiche Citoyen — ${c.prenom} ${c.nom}`, `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem">
+      <div>
+        <div style="font-family:var(--font-h);font-size:1.1rem;color:var(--navy)">${esc(c.prenom)} ${esc(c.nom)}</div>
+        <div style="font-family:var(--font-m);font-size:0.72rem;color:var(--muted)">${esc(c.id)}</div>
+        ${c.dob ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem">Né(e) le ${fmtDate(c.dob)}</div>` : ''}
+      </div>
+      <span class="badge ${legalColor[c.legal] || 'badge-muted'}">${legalLabel[c.legal] || '—'}</span>
+    </div>
+    <div class="g2" style="gap:0.75rem;margin-bottom:1rem">
+      <div><div class="fg"><label>Nationalité</label><div style="font-size:0.86rem;color:var(--text)">${esc(c.nat||'—')}</div></div></div>
+      <div><div class="fg"><label>Profession</label><div style="font-size:0.86rem;color:var(--text)">${esc(c.job||'—')}</div></div></div>
+      <div style="grid-column:1/-1"><div class="fg"><label>Adresse</label><div style="font-size:0.86rem;color:var(--text)">${esc(c.addr||'—')}</div></div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="fg"><label>Licences</label><div style="font-size:0.86rem;color:var(--text)">${esc(c.licences||'Aucune')}</div></div>
+    <div class="fg"><label>Immatriculations</label><div style="font-size:0.86rem;font-family:var(--font-m);color:var(--navy)">${esc(c.plates||'Aucune')}</div></div>
+    <div class="fg"><label>Propriétés</label><div style="font-size:0.86rem;color:var(--text);white-space:pre-wrap">${esc(c.props||'Aucune')}</div></div>
+    ${c.casier ? `<div class="sep"></div><div style="background:rgba(220,38,38,0.05);border:1px solid rgba(220,38,38,0.15);border-radius:8px;padding:1rem">
+      <div style="font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:0.5rem">⚖ Casier Judiciaire</div>
+      <div style="font-size:0.82rem;color:var(--text);white-space:pre-wrap;line-height:1.6">${esc(c.casier)}</div>
+    </div>` : ''}
+    <div style="display:flex;gap:0.6rem;margin-top:1.25rem">
+      <button class="btn btn-primary" onclick="closeModalDirect();openCitizenModal('${id}')" style="flex:1;justify-content:center">✏ Modifier</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteCitizen('${id}')">✕ Supprimer</button>
+    </div>`);
+}
+function deleteCitizen(id) {
+  if (!confirm('Supprimer cette fiche citoyen ?')) return;
+  ss('citizens', (ls('citizens') || []).filter(c => c.id !== id));
+  closeModalDirect(); renderCitizens(); updateBadges(); renderDashboard();
+  toast('🗑', 'Fiche supprimée', '', 'warning');
+}
+function renderCitizens() {
+  const cits = ls('citizens') || [];
+  const q = (document.getElementById('cit-search')?.value || '').toLowerCase();
+  const filter = document.getElementById('cit-filter')?.value || '';
+  const list = cits.filter(c => {
+    if (q && !([c.id, c.prenom, c.nom, c.licences, c.plates, c.addr].join(' ')).toLowerCase().includes(q)) return false;
+    if (filter === 'casier' && !c.casier) return false;
+    if (filter === 'no-casier' && c.casier) return false;
+    return true;
+  });
+  const grid = document.getElementById('citizen-grid');
+  if (!grid) return;
+  const legalColor = { clean: 'badge-green', surveille: 'badge-amber', recherche: 'badge-red', fugitif: 'badge-red' };
+  const legalLabel = { clean: 'Propre', surveille: 'Surveillé', recherche: 'Recherché', fugitif: 'Fugitif' };
+  grid.innerHTML = list.length ? list.map(c => `
+    <div class="citizen-card" onclick="viewCitizen('${esc(c.id)}')">
+      <div class="citizen-name">${esc(c.prenom)} ${esc(c.nom)}</div>
+      <div class="citizen-id">${esc(c.id)} ${c.dob ? '· Né(e) ' + fmtDate(c.dob) : ''}</div>
+      <div class="citizen-tags">
+        <span class="badge ${legalColor[c.legal] || 'badge-muted'}">${legalLabel[c.legal] || '—'}</span>
+        ${c.casier ? '<span class="badge badge-red">Casier</span>' : ''}
+        ${c.licences ? '<span class="badge badge-navy">Licences</span>' : ''}
+        ${c.job ? `<span class="badge badge-muted">${esc(c.job)}</span>` : ''}
+      </div>
+    </div>`).join('') : `<div style="grid-column:1/-1"><div class="empty-state"><div class="empty-icon">👤</div><div class="empty-title">Aucun citoyen enregistré</div><div class="empty-sub">Créez votre première fiche via le bouton "Nouveau Citoyen"</div></div></div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+//  AGENDA & CALENDRIER
+// ══════════════════════════════════════════════════════════
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+function calMove(dir) { calMonth += dir; if (calMonth > 11) { calMonth = 0; calYear++; } if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); }
+function calToday() { calYear = new Date().getFullYear(); calMonth = new Date().getMonth(); renderCalendar(); }
+function renderCalendar() {
+  const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const DAYS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  document.getElementById('cal-month-label').textContent = MONTHS[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  // Headers
+  let html = DAYS.map(d => `<div class="cal-day-header">${d}</div>`).join('');
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+  const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+  const evts = ls('events') || [];
+  const today = new Date();
+  function evtsForDay(y, m, d) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    return evts.filter(e => e.date === iso);
+  }
+  // Previous month days
+  for (let i = startOffset - 1; i >= 0; i--) {
+    const d = prevMonthDays - i;
+    html += `<div class="cal-cell other-month"><span class="cal-num">${d}</span></div>`;
+  }
+  // Current month
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
+    const dayEvts = evtsForDay(calYear, calMonth, d);
+    html += `<div class="cal-cell${isToday ? ' today' : ''}" onclick="openEventModal('${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}')">
+      <span class="cal-num">${d}</span>
+      ${dayEvts.slice(0,3).map(e => `<span class="cal-event-pill ${e.grade||''}" onclick="event.stopPropagation();viewEvent('${e.id}')" title="${esc(e.title)}">${esc(e.title)}</span>`).join('')}
+      ${dayEvts.length > 3 ? `<span style="font-size:0.58rem;color:var(--muted)">+${dayEvts.length - 3}</span>` : ''}
+    </div>`;
+  }
+  // Fill remaining
+  const total = startOffset + daysInMonth;
+  const remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for (let i = 1; i <= remaining; i++) {
+    html += `<div class="cal-cell other-month"><span class="cal-num">${i}</span></div>`;
+  }
+  grid.innerHTML = html;
+}
+function openEventModal(prefillDate) {
+  const evts = ls('events') || [];
+  openModal('Ajouter un Événement', `
+    <div id="evt-modal-alert" class="alert"></div>
+    <div class="fg"><label>Titre de l'événement</label><input type="text" id="em-title" placeholder="Ex : Conseil des ministres, Audience publique..."/></div>
+    <div class="fg2">
+      <div class="fg"><label>Date</label><input type="date" id="em-date" value="${prefillDate||''}"/></div>
+      <div class="fg"><label>Heure</label><input type="time" id="em-time" value="10:00"/></div>
+    </div>
+    <div class="fg"><label>Lieu</label><input type="text" id="em-loc" placeholder="Ex : Capitole de San Andreas, Bureau du Gouverneur..."/></div>
+    <div class="fg"><label>Grade / Initiateur</label>
+      <div class="sw"><select id="em-grade">
+        <option value="grade-gov">Gouverneur</option>
+        <option value="grade-ltgov">Lieutenant-Gouverneur</option>
+        <option value="grade-ag">Procureur Général</option>
+        <option value="grade-sec">Secrétaire d'État</option>
+        <option value="grade-dir">Directeurs</option>
+        <option value="grade-autre">Autre</option>
+      </select></div>
+    </div>
+    <div class="fg"><label>Description</label><textarea id="em-desc" placeholder="Ordre du jour, participants attendus..."></textarea></div>
+    <button class="btn btn-primary w-full" onclick="saveEvent()" style="justify-content:center;margin-top:0.25rem">📅 Enregistrer l'événement</button>`);
+}
+function saveEvent() {
+  const title = document.getElementById('em-title').value.trim();
+  const date = document.getElementById('em-date').value;
+  const time = document.getElementById('em-time').value;
+  const loc = document.getElementById('em-loc').value.trim();
+  const grade = document.getElementById('em-grade').value;
+  const desc = document.getElementById('em-desc').value.trim();
+  if (!title || !date) { showAlert('evt-modal-alert', 'error', 'Titre et date sont obligatoires.'); return; }
+  const evts = ls('events') || [];
+  evts.push({ id: 'EVT-' + Date.now(), title, date, time, loc, grade, desc, created: nowISO() });
+  ss('events', evts);
+  closeModalDirect();
+  renderCalendar(); renderEventList(); updateBadges(); renderDashboard();
+  toast('📅', 'Événement ajouté', title + ' · ' + fmtDate(date), 'success');
+}
+function viewEvent(id) {
+  const e = (ls('events') || []).find(x => x.id === id);
+  if (!e) return;
+  const gradeLabel = { 'grade-gov': 'Gouverneur', 'grade-ltgov': 'Lt. Gouverneur', 'grade-ag': 'Proc. Général', 'grade-sec': "Secrétaire d'État", 'grade-dir': 'Directeurs', 'grade-autre': 'Autre' };
+  openModal(esc(e.title), `
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="g2" style="gap:0.75rem">
+        <div><div class="fg"><label>Date</label><div style="font-size:0.86rem;color:var(--navy);font-weight:600">${fmtDate(e.date)} ${e.time ? '· ' + e.time : ''}</div></div></div>
+        <div><div class="fg"><label>Initiateur</label><div style="font-size:0.86rem">${esc(gradeLabel[e.grade] || e.grade)}</div></div></div>
+        <div style="grid-column:1/-1"><div class="fg"><label>Lieu</label><div style="font-size:0.86rem">${esc(e.loc || '—')}</div></div></div>
+      </div>
+      ${e.desc ? `<div><div class="fg"><label>Description</label><div style="font-size:0.85rem;line-height:1.6;white-space:pre-wrap">${esc(e.desc)}</div></div></div>` : ''}
+      <div style="display:flex;gap:0.6rem;margin-top:0.5rem">
+        <button class="btn btn-danger btn-sm" onclick="deleteEvent('${id}')">✕ Supprimer</button>
+        <button class="btn btn-outline btn-sm" onclick="closeModalDirect()">Fermer</button>
+      </div>
+    </div>`);
+}
+function deleteEvent(id) {
+  if (!confirm('Supprimer cet événement ?')) return;
+  ss('events', (ls('events') || []).filter(e => e.id !== id));
+  closeModalDirect(); renderCalendar(); renderEventList(); updateBadges(); renderDashboard();
+  toast('🗑', 'Événement supprimé', '', 'warning');
+}
+function renderEventList() {
+  const gradeFilter = document.getElementById('evt-grade-filter')?.value || '';
+  const evts = (ls('events') || []).filter(e => !gradeFilter || e.grade === gradeFilter)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+  const el = document.getElementById('event-list');
+  if (!el) return;
+  const gradeLabel = { 'grade-gov': 'Gouverneur', 'grade-ltgov': 'Lt. Gouverneur', 'grade-ag': 'Proc. Général', 'grade-sec': "Secrétaire d'État", 'grade-dir': 'Directeurs', 'grade-autre': 'Autre' };
+  el.innerHTML = evts.length ? evts.map(e => `
+    <div class="event-item" onclick="viewEvent('${e.id}')">
+      <div style="flex:1">
+        <div class="event-title">${esc(e.title)}</div>
+        <div class="event-meta">${fmtDate(e.date)} ${e.time ? '· ' + e.time : ''} · ${esc(gradeLabel[e.grade]||e.grade)} ${e.loc ? '· ' + e.loc : ''}</div>
+      </div>
+      <span class="cal-event-pill ${e.grade||''}" style="font-size:0.62rem;padding:0.2rem 0.5rem">${esc(gradeLabel[e.grade]||e.grade)}</span>
+    </div>`).join('') : `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-sub">Aucun événement</div></div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+//  ORGANIGRAMME
+// ══════════════════════════════════════════════════════════
+function renderOrg() {
+  const org = ls('org') || DEFAULT_ORG();
+  renderOrgLevel('org-lvl-1', org.lvl1);
+  renderOrgLevel('org-lvl-2', org.lvl2);
+  renderOrgLevel('org-lvl-3', org.lvl3);
+  renderOrgLevel('org-lvl-4', org.lvl4);
+  // Dashboard
+  const allPosts = [...org.lvl1, ...org.lvl2, ...org.lvl3, ...org.lvl4];
+  const filled = allPosts.filter(p => p.name && p.name.trim()).length;
+  const el = document.getElementById('dash-posts');
+  if (el) el.textContent = filled + '/' + allPosts.length;
+}
+function renderOrgLevel(containerId, posts) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = posts.map(p => `
+    <div class="org-node${p.name ? ' filled' : ' empty'}" onclick="editOrgPost('${p.id}')">
+      <button class="org-node-edit" onclick="event.stopPropagation();editOrgPost('${p.id}')">✏</button>
+      <div class="org-node-title">${esc(p.title)}</div>
+      <div class="org-node-name">${p.name ? esc(p.name) : '— Vacant —'}</div>
+    </div>`).join('');
+}
+function editOrgPost(id) {
+  const org = ls('org') || DEFAULT_ORG();
+  const allLvls = [org.lvl1, org.lvl2, org.lvl3, org.lvl4];
+  let post = null, lvlIdx = -1, pIdx = -1;
+  allLvls.forEach((lvl, li) => { lvl.forEach((p, pi) => { if (p.id === id) { post = p; lvlIdx = li; pIdx = pi; } }); });
+  if (!post) return;
+  openModal('Attribuer le poste : ' + post.title, `
+    <div class="fg"><label>Nom du joueur titulaire</label><input type="text" id="op-name" value="${esc(post.name)}" placeholder="Laissez vide pour libérer le poste" autofocus/></div>
+    <div id="op-alert" class="alert"></div>
+    <div style="display:flex;gap:0.6rem">
+      <button class="btn btn-primary" onclick="saveOrgPost('${id}')" style="flex:1;justify-content:center">✓ Confirmer</button>
+      <button class="btn btn-outline" onclick="clearOrgPost('${id}')" style="justify-content:center">Libérer le poste</button>
+    </div>`);
+  setTimeout(() => document.getElementById('op-name')?.focus(), 100);
+}
+function saveOrgPost(id) {
+  const name = document.getElementById('op-name').value.trim();
+  const org = ls('org') || DEFAULT_ORG();
+  ['lvl1','lvl2','lvl3','lvl4'].forEach(lvl => {
+    org[lvl].forEach(p => { if (p.id === id) p.name = name; });
+  });
+  ss('org', org);
+  closeModalDirect(); renderOrg();
+  toast('✅', 'Poste mis à jour', name || '(vacant)', 'success');
+}
+function clearOrgPost(id) {
+  document.getElementById('op-name').value = '';
+  saveOrgPost(id);
+}
+function resetOrg() {
+  if (!confirm('Réinitialiser tout l\'organigramme ? Les noms attribués seront effacés.')) return;
+  ss('org', DEFAULT_ORG()); renderOrg();
+  toast('🔄', 'Organigramme réinitialisé', 'Tous les postes sont vacants', 'warning');
+}
+
+// ══════════════════════════════════════════════════════════
+//  ÉCONOMIE & TAXES
+// ══════════════════════════════════════════════════════════
+const TAX_NAMES = {
+  revenu: 'Revenus personnels', societe: "Revenus d'entreprise",
+  vente: 'Ventes immobilières', import: 'Importations', casino: 'Gains de jeux'
+};
+function renderTaxForm() {
+  const rates = ls('taxRates') || DEFAULT_TAX_RATES();
+  const el = document.getElementById('tax-rates-form');
+  if (!el) return;
+  el.innerHTML = Object.entries(TAX_NAMES).map(([k, label]) => `
+    <div class="fg">
+      <label>${label}</label>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <input type="number" id="tax-rate-${k}" value="${rates[k] || 0}" min="0" max="100" step="0.1" style="width:100px"/>
+        <span style="color:var(--muted);font-size:0.82rem">%</span>
+        <span style="flex:1;font-size:0.72rem;color:var(--muted2)">${label}</span>
+      </div>
+    </div>`).join('') + `<div class="fg"><label>Taxe personnalisée (label)</label><input type="text" id="tax-custom-label" value="${rates.customLabel||''}" placeholder="Ex : Taxe de luxe"/></div><div class="fg"><label>Taux personnalisé (%)</label><input type="number" id="tax-custom-rate" value="${rates.customRate||0}" min="0" max="100" step="0.1"/></div>`;
+}
+function saveTaxRates() {
+  const rates = {};
+  Object.keys(TAX_NAMES).forEach(k => {
+    rates[k] = parseFloat(document.getElementById('tax-rate-' + k)?.value) || 0;
+  });
+  rates.customLabel = document.getElementById('tax-custom-label')?.value.trim() || '';
+  rates.customRate = parseFloat(document.getElementById('tax-custom-rate')?.value) || 0;
+  ss('taxRates', rates);
+  showAlert('tax-save-alert', 'success', '✓ Taux de taxation enregistrés avec succès.');
+  calcTax();
+  toast('💾', 'Taux enregistrés', 'Paramètres fiscaux sauvegardés', 'success');
+}
+function calcTax() {
+  const amount = parseFloat(document.getElementById('tax-amount')?.value) || 0;
+  const cat = document.getElementById('tax-category')?.value || 'revenu';
+  const rates = ls('taxRates') || DEFAULT_TAX_RATES();
+  const rate = rates[cat] || 0;
+  const tax = amount * (rate / 100);
+  const net = amount - tax;
+  const el = document.getElementById('tax-calc-result');
+  if (!el) return;
+  if (!amount) { el.innerHTML = ''; return; }
+  let rows = `
+    <div class="tax-result-row"><span class="tax-result-label">Montant brut</span><span class="tax-result-value">${fmt(amount)} $</span></div>
+    <div class="tax-result-row"><span class="tax-result-label">Taux applicable (${TAX_NAMES[cat]})</span><span class="tax-result-value">${rate}%</span></div>
+    <div class="tax-result-row"><span class="tax-result-label">Montant de la taxe</span><span class="tax-result-value" style="color:var(--red)">${fmt(tax)} $</span></div>
+    <div class="tax-result-row"><span class="tax-result-label">Montant net perçu</span><span class="tax-result-value">${fmt(net)} $</span></div>`;
+  if (rates.customRate && rates.customLabel) {
+    const customTax = amount * (rates.customRate / 100);
+    rows += `<div class="tax-result-row"><span class="tax-result-label">${esc(rates.customLabel)} (${rates.customRate}%)</span><span class="tax-result-value" style="color:var(--red)">${fmt(customTax)} $</span></div>`;
+  }
+  el.innerHTML = `<div class="tax-result">${rows}</div>`;
+}
+function fmt(n) { return Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+// ══════════════════════════════════════════════════════════
+//  EAS — SYSTÈME D'ALERTE D'URGENCE
+// ══════════════════════════════════════════════════════════
+function publishEAS() {
+  const msg = document.getElementById('eas-message').value.trim();
+  const level = document.getElementById('eas-level').value;
+  if (!msg) { alert('Veuillez saisir un message.'); return; }
+  const colors = { info: 'var(--blue)', warning: 'var(--amber)', urgent: 'var(--red)' };
+  const labels = { info: 'INFO EAS', warning: 'ALERTE EAS', urgent: '🚨 URGENCE' };
+  const banner = document.getElementById('eas-banner');
+  const labelEl = document.getElementById('eas-level-label');
+  const textEl = document.getElementById('eas-text');
+  banner.classList.remove('hidden');
+  banner.style.background = colors[level];
+  labelEl.textContent = labels[level];
+  labelEl.className = 'eas-label' + (level === 'urgent' ? ' urgent' : '');
+  textEl.textContent = msg;
+  // Save state
+  ss('eas', { active: true, message: msg, level });
+  // History
+  const hist = ls('easHistory') || [];
+  hist.unshift({ msg, level, date: nowISO() });
+  ss('easHistory', hist.slice(0, 30));
+  renderEASHistory();
+  toast('📡', 'Alerte EAS publiée', msg.slice(0, 50), level === 'urgent' ? 'error' : 'warning');
+  document.getElementById('eas-message').value = '';
+}
+function dismissEAS() {
+  document.getElementById('eas-banner').classList.add('hidden');
+  ss('eas', { active: false, message: '', level: '' });
+}
+function renderEASHistory() {
+  const hist = ls('easHistory') || [];
+  const el = document.getElementById('eas-history');
+  if (!el) return;
+  const levelColors = { info: 'badge-blue', warning: 'badge-amber', urgent: 'badge-red' };
+  const levelLabels = { info: 'Info', warning: 'Alerte', urgent: 'Urgence' };
+  el.innerHTML = hist.length ? hist.map(h => `
+    <div style="background:var(--off);border:1px solid var(--border);border-radius:6px;padding:0.75rem;margin-bottom:0.5rem;display:flex;gap:0.75rem;align-items:flex-start">
+      <span class="badge ${levelColors[h.level] || 'badge-muted'}">${levelLabels[h.level] || h.level}</span>
+      <div style="flex:1">
+        <div style="font-size:0.82rem;color:var(--text)">${esc(h.msg)}</div>
+        <div style="font-size:0.68rem;color:var(--muted);margin-top:2px;font-family:var(--font-m)">${fmtDateTime(h.date)}</div>
+      </div>
+    </div>`).join('') : `<div class="empty-state"><div class="empty-icon">📡</div><div class="empty-sub">Aucune alerte émise</div></div>`;
+}
+function clearEASHistory() {
+  if (!confirm('Vider l\'historique EAS ?')) return;
+  ss('easHistory', []); renderEASHistory();
+}
+
+// ──────────────────────────────────────────────────────────
+//  INIT
+// ──────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  initStore();
+  startClock();
+  // Restore EAS if active
+  const eas = ls('eas');
+  if (eas && eas.active && eas.message) {
+    const colors = { info: 'var(--blue)', warning: 'var(--amber)', urgent: 'var(--red)' };
+    const labels = { info: 'INFO EAS', warning: 'ALERTE EAS', urgent: '🚨 URGENCE' };
+    const banner = document.getElementById('eas-banner');
+    banner.classList.remove('hidden');
+    banner.style.background = colors[eas.level] || colors.warning;
+    document.getElementById('eas-level-label').textContent = labels[eas.level] || 'ALERTE';
+    document.getElementById('eas-level-label').className = 'eas-label' + (eas.level === 'urgent' ? ' urgent' : '');
+    document.getElementById('eas-text').textContent = eas.message;
+  }
+  renderDashboard();
+  updateBadges();
+});
+</script>
+</body>
+</html>
